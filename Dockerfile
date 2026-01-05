@@ -5,7 +5,8 @@ WORKDIR /usr/src/app
 
 # Install dependencies
 COPY package*.json ./
-RUN npm ci --only=production
+# Use `npm install --omit=dev` to avoid `npm ci` lockfile strictness in CI environments
+RUN npm install --omit=dev
 
 # Copy app source
 COPY . .
