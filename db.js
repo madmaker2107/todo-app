@@ -78,7 +78,7 @@ if (!USING_PG) {
     };
   }
 
-  module.exports = { db, initDb, prepare } = { db, initDb, prepare };
+  module.exports = { db, initDb, prepare };
 
 } else {
   // Postgres path (production / Render)
