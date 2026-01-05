@@ -1,0 +1,27 @@
+# Render manifest (minimal)
+# This file provides Render with a web service and an optional managed Postgres database.
+# If Render's schema changes, create the web service + database in the dashboard and set the env var `DATABASE_URL`.
+
+services:
+  - type: web
+    name: todo-app
+    env: node
+    plan: free
+    repo: https://github.com/madmaker2107/todo-app.git
+    branch: main
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        value: "REPLACE_ME_CHANGE_IN_RENDER"
+
+# Optional: instruct Render to provision a managed Postgres and wire DATABASE_URL automatically.
+# If your Render account supports it, you can add a `databases` section or create the DB from the dashboard
+# and set `DATABASE_URL` in the service environment.
+
+databases:
+  - name: todo-db
+    type: postgresql
+    plan: starter
