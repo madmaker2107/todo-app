@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="csrf-token" content="<%= csrfToken %>" />
+    <title>To-Do · <%= mode === 'signup' ? 'Sign up' : 'Log in' %></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <main class="auth-shell" aria-label="Authentication">
+      <section class="auth-card" aria-labelledby="auth-title" data-mode="<%= mode %>">
+        <header class="auth-header">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true"></div>
+            <div>
+              <h1 id="auth-title" class="h1">To-Do</h1>
+              <p class="subtle">Minimal tasks. Maximum clarity.</p>
+            </div>
+          </div>
+          <button class="icon-btn" type="button" id="themeToggle" aria-label="Toggle theme">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"></path>
+              </svg>
+            </span>
+          </button>
+        </header>
+
+        <% if (notice) { %>
+          <div class="notice" role="status"><%= notice %></div>
+        <% } %>
+
+        <div class="auth-panels">
+          <form class="auth-panel" id="loginPanel" method="post" action="/auth/login" novalidate aria-label="Log in">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+            <h2 class="h2">Welcome back</h2>
+            <p class="subtle">Log in to view your tasks.</p>
+
+            <div class="field">
+              <input
+                class="input"
+                id="loginEmail"
+                name="email"
+                type="email"
+                inputmode="email"
+                autocomplete="email"
+                required
+                placeholder=" "
+                value="<%= values.email ? values.email : '' %>"
+                aria-invalid="<%= errors.email ? 'true' : 'false' %>"
+                aria-describedby="<%= errors.email ? 'loginEmailError' : '' %>"
+              />
+              <label for="loginEmail">Email</label>
+              <% if (errors.email) { %>
+                <div class="field-error" id="loginEmailError"><%= errors.email %></div>
+              <% } %>
+            </div>
+
+            <div class="field">
+              <div class="input-with-affix">
+                <input
+                  class="input"
+                  id="loginPassword"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  required
+                  placeholder=" "
+                  aria-invalid="<%= errors.password ? 'true' : 'false' %>"
+                  aria-describedby="<%= errors.password ? 'loginPasswordError' : '' %>"
+                />
+                <button class="affix-btn" type="button" data-toggle-password aria-label="Show password">
+                  <svg viewBox="0 0 24 24" fill="none" width="18" height="18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              </div>
+              <label for="loginPassword">Password</label>
+              <% if (errors.password) { %>
+                <div class="field-error" id="loginPasswordError"><%= errors.password %></div>
+              <% } %>
+            </div>
+
+            <button class="btn btn-primary" type="submit" data-loading>
+              <span class="btn-label">Log in</span>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+
+            <p class="auth-switch">
+              <span class="subtle">New here?</span>
+              <button class="link-btn" type="button" data-switch="signup">Create an account</button>
+            </p>
+          </form>
+
+          <form class="auth-panel" id="signupPanel" method="post" action="/auth/signup" novalidate aria-label="Sign up">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+            <h2 class="h2">Create your account</h2>
+            <p class="subtle">Start organizing in seconds.</p>
+
+            <div class="field">
+              <input
+                class="input"
+                id="signupName"
+                name="name"
+                type="text"
+                autocomplete="name"
+                required
+                placeholder=" "
+                value="<%= values.name ? values.name : '' %>"
+                aria-invalid="<%= errors.name ? 'true' : 'false' %>"
+                aria-describedby="<%= errors.name ? 'signupNameError' : '' %>"
+              />
+              <label for="signupName">Name</label>
+              <% if (errors.name) { %>
+                <div class="field-error" id="signupNameError"><%= errors.name %></div>
+              <% } %>
+            </div>
+
+            <div class="field">
+              <input
+                class="input"
+                id="signupEmail"
+                name="email"
+                type="email"
+                inputmode="email"
+                autocomplete="email"
+                required
+                placeholder=" "
+                value="<%= values.email ? values.email : '' %>"
+                aria-invalid="<%= errors.email ? 'true' : 'false' %>"
+                aria-describedby="<%= errors.email ? 'signupEmailError' : '' %>"
+              />
+              <label for="signupEmail">Email</label>
+              <% if (errors.email) { %>
+                <div class="field-error" id="signupEmailError"><%= errors.email %></div>
+              <% } %>
+            </div>
+
+            <div class="field">
+              <div class="input-with-affix">
+                <input
+                  class="input"
+                  id="signupPassword"
+                  name="password"
+                  type="password"
+                  autocomplete="new-password"
+                  required
+                  placeholder=" "
+                  aria-invalid="<%= errors.password ? 'true' : 'false' %>"
+                  aria-describedby="<%= errors.password ? 'signupPasswordError' : 'signupPasswordHint' %>"
+                />
+                <button class="affix-btn" type="button" data-toggle-password aria-label="Show password">
+                  <svg viewBox="0 0 24 24" fill="none" width="18" height="18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              </div>
+              <label for="signupPassword">Password</label>
+              <div class="field-hint" id="signupPasswordHint">Use 8+ characters for a strong password.</div>
+              <% if (errors.password) { %>
+                <div class="field-error" id="signupPasswordError"><%= errors.password %></div>
+              <% } %>
+            </div>
+
+            <button class="btn btn-primary" type="submit" data-loading>
+              <span class="btn-label">Create account</span>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+
+            <p class="auth-switch">
+              <span class="subtle">Already have an account?</span>
+              <button class="link-btn" type="button" data-switch="login">Log in</button>
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast-region" aria-live="polite" aria-relevant="additions"></div>
+
+    <script src="/auth.js"></script>
+  </body>
+</html>
